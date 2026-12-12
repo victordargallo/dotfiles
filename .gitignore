@@ -1,0 +1,21 @@
+# Neovim runtime and caches
+.netrwhist
+undo/
+*.swp
+*.swo
+*~
+
+# Lazy.nvim package lockfile
+lazy-lock.json
+
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+*.o
+*.so
