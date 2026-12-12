@@ -1,0 +1,14 @@
+#!/bin/sh
+
+WIDTH=80
+COLS=$(tput cols)
+
+INDENT=$(( (COLS - WIDTH)/2 ))
+
+if [ "$INDENT" -lt 0 ]; then
+    INDENT=0
+fi
+
+SPACES=$(printf '%*s' "$INDENT" '')
+
+sed "s/^/${SPACES}/"
