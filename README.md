@@ -13,9 +13,17 @@ Clone the repository to your home directory:
 ```bash
 git clone https://github.com/victordargallo/dotfiles.git ~/dotfiles
 cd ~/dotfiles
+```
+
+Then, you can deploy the configurations using Stow:
+
+```bash
 stow nvim
 stow bin
 ```
+
+(To remove the symlinks later, you can simply run `stow -D nvim` or `stow -D
+bin`).
 
 Ensure scripts are executable:
 
