@@ -9,6 +9,9 @@ local opts = { noremap = true, silent = true }
 map('v', '<', '<gv', opts)
 map('v', '>', '>gv', opts)
 
+-- Paste over visual selection without losing/overwriting the copied text
+vim.keymap.set('x', 'p', 'P', { desc = 'Paste without overwriting clipboard' })
+
 -- slide lines up and down
 map('v', '<A-j>', ":m '>+1<CR>gv=gv", { silent = true, desc = 'Move selection down' })
 map('v', '<A-k>', ":m '<-2<CR>gv=gv", { silent = true, desc = 'Move selection up' })
