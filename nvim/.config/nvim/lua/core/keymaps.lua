@@ -9,6 +9,9 @@ local opts = { noremap = true, silent = true }
 map('v', '<', '<gv', opts)
 map('v', '>', '>gv', opts)
 
+-- Delete single character without copying to clipboard
+vim.keymap.set({ 'n', 'v' }, 'x', '"_x', { desc = 'Delete character without saving to register' })
+
 -- Paste over visual selection without losing/overwriting the copied text
 vim.keymap.set('x', 'p', 'P', { desc = 'Paste without overwriting clipboard' })
 
