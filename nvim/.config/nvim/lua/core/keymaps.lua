@@ -39,9 +39,9 @@ map('n', '<leader>sp', ':setlocal spell!<CR>', { silent = true, desc = 'Toggle s
 map('n', '<leader>.', ':e $MYVIMRC<CR>', { desc = 'Open init configuration' })
 
 -- embedded terminal shortcuts
-map('n', '<leader>Tv', ':vnew | term<CR>',   { desc = 'Open terminal in vertical split' })
-map('n', '<leader>Th', ':split | term<CR>',  { desc = 'Open terminal in horizontal split' })
-map('n', '<leader>Tt', ':tabnew | term<CR>', { desc = 'Open terminal in new tab' })
+map('n', '<leader>tv', ':vnew | term<CR>',   { desc = 'Open terminal in vertical split' })
+map('n', '<leader>th', ':split | term<CR>',  { desc = 'Open terminal in horizontal split' })
+map('n', '<leader>tt', ':tabnew | term<CR>', { desc = 'Open terminal in new tab' })
 
 -- split creation
 map('n', '<leader>v', '<C-w>v', { desc = 'Split window vertically' })
