@@ -50,6 +50,7 @@ for _, group in ipairs({
 end
 
 vim.api.nvim_set_hl(0, '@constant.builtin.c', { fg = constant_fg })
+vim.api.nvim_set_hl(0, 'WinSeparator', { fg = '#444444' })
 
 -- line wrapping
 opt.wrap = false              -- Disable automatic line wrapping
@@ -111,7 +112,14 @@ opt.listchars = {
 }
 
 -- window split borders and fillchars
-opt.fillchars = { vert = ' ', fold = '-', stl = '─', stlnc = '┈' }
+opt.fillchars = {
+    vert = ' ',
+    horiz = ' ',
+    fold = '-',
+    stl = ' ',
+    stlnc = ' '
+}
+
 opt.splitbelow = true         -- Open new horizontal splits below current window
 opt.splitright = true         -- Open new vertical splits to the right of current window
 
