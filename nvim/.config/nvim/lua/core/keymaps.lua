@@ -43,6 +43,15 @@ map('n', '<leader>tv', ':vnew | term<CR>',   { desc = 'Open terminal in vertical
 map('n', '<leader>th', ':split | term<CR>',  { desc = 'Open terminal in horizontal split' })
 map('n', '<leader>tt', ':tabnew | term<CR>', { desc = 'Open terminal in new tab' })
 
+-- exit terminal mode to normal mode using escape
+map('t', '<Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+
+-- navigate directly from terminal mode to other splits with ctrl + h/j/k/l
+map('t', '<C-h>', '<C-\\><C-n><C-w>h', { desc = 'Focus left window from terminal' })
+map('t', '<C-j>', '<C-\\><C-n><C-w>j', { desc = 'Focus lower window from terminal' })
+map('t', '<C-k>', '<C-\\><C-n><C-w>k', { desc = 'Focus upper window from terminal' })
+map('t', '<C-l>', '<C-\\><C-n><C-w>l', { desc = 'Focus right window from terminal' })
+
 -- split creation
 map('n', '<leader>v', '<C-w>v', { desc = 'Split window vertically' })
 map('n', '<leader>h', '<C-w>s', { desc = 'Split window horizontally' })
