@@ -23,16 +23,22 @@ return {
     config = function()
       vim.keymap.set('n', '<leader>c', '<plug>NERDCommenterToggle', { silent = true })
       vim.keymap.set('x', '<leader>c', function()
-        local top_line = math.min(vim.fn.line('v'), vim.fn.line('.'))
-        local first_line = vim.fn.getline(top_line)
-        if first_line:match('^%s*/%*') then
-          return '<Plug>NERDCommenterUncomment'
+        local filetype = vim.bo.filetype
+        if filetype == 'c' or filetype == 'cpp' then
+            local top_line = math.min(vim.fn.line('v'), vim.fn.line('.'))
+            local first_line = vim.fn.getline(top_line)
+            if first_line:match('^%s*/%*') or first_line:match('^%s*//') then
+                return '<Plug>NERDCommenterUncomment'
+            else
+                return '<Plug>NERDCommenterSexy'
+            end
         else
-          return '<Plug>NERDCommenterSexy'
+            return '<Plug>NERDCommenterToggle'
         end
       end, { expr = true, remap = true, silent = true })
     end,
   },
+
 
   'jiangmiao/auto-pairs',
 
