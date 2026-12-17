@@ -11,6 +11,7 @@ return {
       vim.g.NERDTrimTrailingWhitespace = 1
       vim.g.NERDSpaceDelims = 1
       vim.g.NERDCompactSexyComs = 0
+      vim.g.NERDDefaultAlign = 'left'
 
       vim.g.NERDCustomDelimiters = {
         c = {
