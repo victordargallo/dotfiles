@@ -28,11 +28,15 @@ autocmd('BufWritePre', {
 -- filetype-specific hooks and skeleton templates
 local filetype_group = augroup('FileTypeGroup', { clear = true })
 
--- enable soft line wrapping for latex files
+-- auto-wrap text for latex files
 autocmd({ 'BufRead', 'BufNewFile' }, {
   group = filetype_group,
   pattern = '*.tex',
-  command = 'setlocal wrap',
+  callback = function()
+    vim.opt_local.textwidth = 80
+    vim.opt_local.formatoptions:append('t')   -- auto-wrap text while typing
+    vim.opt_local.wrap = true                 -- visual wrap for long lines
+  end,
 })
 
 -- clean up auxiliary latex build files on exit
